@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA AK — عقل التفكير</title>
+<script>if (location.protocol === 'file:') location.replace('http://127.0.0.1:8767/');</script>
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; }
+  :root {
+    --bg: #07131a; --panel: #0e1f2a; --panel2: #132a38; --border: #1f3d4f;
+    --accent: #06b6d4; --accent2: #f59e0b; --text: #e6f1f5; --muted: #84a3b3;
+    --user: linear-gradient(135deg,#0891b2,#0e7490);
+    --glow1: 6,182,212; --glow2: 245,158,11; --ring: 6,182,212;
+  }
+  /* ثيم لكل وزن — كل واحد أفخم من الثاني */
+  body[data-theme="gpt"] { --bg:#04120c; --panel:#0a2018; --panel2:#0f2f22; --border:#1c4b37; --accent:#10b981; --accent2:#a7f3d0; --text:#e7fbf2; --muted:#7fb8a2; --user:linear-gradient(135deg,#059669,#047857); --glow1:16,185,129; --glow2:52,211,153; --ring:16,185,129; }
+  body[data-theme="claude"] { --bg:#1a120c; --panel:#261a12; --panel2:#33241a; --border:#54382a; --accent:#e08b5a; --accent2:#f3d2b3; --text:#f7ede4; --muted:#c2a48f; --user:linear-gradient(135deg,#d97757,#b4532a); --glow1:224,139,90; --glow2:245,158,11; --ring:224,139,90; }
+  body[data-theme="deepseek"] { --bg:#050a1f; --panel:#0b1638; --panel2:#122152; --border:#1e3a8a; --accent:#3b82f6; --accent2:#a78bfa; --text:#e8eeff; --muted:#8ea3d6; --user:linear-gradient(135deg,#2563eb,#6d28d9); --glow1:59,130,246; --glow2:167,139,250; --ring:59,130,246; }
+  body[data-theme="llama"] { --bg:#170a05; --panel:#24120a; --panel2:#331a0f; --border:#5b2c15; --accent:#f97316; --accent2:#fbbf24; --text:#fff1e6; --muted:#c9a38c; --user:linear-gradient(135deg,#ea580c,#b91c1c); --glow1:249,115,22; --glow2:251,191,36; --ring:249,115,22; }
+  body[data-theme="gemma"] { --bg:#1a0712; --panel:#270d1c; --panel2:#361327; --border:#63203f; --accent:#ec4899; --accent2:#f9a8d4; --text:#ffe9f4; --muted:#c993b0; --user:linear-gradient(135deg,#db2777,#9d174d); --glow1:236,72,153; --glow2:249,168,212; --ring:236,72,153; }
+  body[data-theme="mistral"] { --bg:#1a1003; --panel:#261806; --panel2:#36230c; --border:#6b4310; --accent:#f59e0b; --accent2:#fde68a; --text:#fff8e6; --muted:#cbb083; --user:linear-gradient(135deg,#f59e0b,#dc2626); --glow1:245,158,11; --glow2:253,230,138; --ring:245,158,11; }
+  body[data-theme="phi"] { --bg:#06160f; --panel:#0c2419; --panel2:#123224; --border:#1f513a; --accent:#22c55e; --accent2:#bef264; --text:#e9fbef; --muted:#86b79b; --user:linear-gradient(135deg,#16a34a,#4d7c0f); --glow1:34,197,94; --glow2:190,242,100; --ring:34,197,94; }
+  body[data-theme="glm"] { --bg:#0c0820; --panel:#16103a; --panel2:#1f1750; --border:#3b2f8f; --accent:#818cf8; --accent2:#f0abfc; --text:#ecebff; --muted:#a5a3d4; --user:linear-gradient(135deg,#6366f1,#a21caf); --glow1:129,140,248; --glow2:240,171,252; --ring:129,140,248; }
+  body[data-theme="kimi"] { --bg:#0e0718; --panel:#1a0d2b; --panel2:#24123a; --border:#4a2a76; --accent:#c084fc; --accent2:#f0abfc; --text:#f5ecff; --muted:#b39ccf; --user:linear-gradient(135deg,#9333ea,#db2777); --glow1:192,132,252; --glow2:240,171,252; --ring:192,132,252; }
+  body[data-theme="grok"] { --bg:#060607; --panel:#101012; --panel2:#18181b; --border:#3f3f46; --accent:#e4e4e7; --accent2:#a1a1aa; --text:#fafafa; --muted:#a1a1aa; --user:linear-gradient(135deg,#3f3f46,#18181b); --glow1:228,228,231; --glow2:161,161,170; --ring:228,228,231; }
+  body[data-theme="gemini"] { --bg:#050f1f; --panel:#0b1c36; --panel2:#10294d; --border:#1e4b8a; --accent:#38bdf8; --accent2:#f472b6; --text:#eaf6ff; --muted:#8fb3d1; --user:linear-gradient(135deg,#0284c7,#db2777); --glow1:56,189,248; --glow2:244,114,182; --ring:56,189,248; }
+  body[data-theme="nova"] { --bg:#0d0a02; --panel:#1b1405; --panel2:#2a1e08; --border:#6b4e10; --accent:#fbbf24; --accent2:#fde68a; --text:#fff9e8; --muted:#c9b47f; --user:linear-gradient(135deg,#d97706,#b45309); --glow1:251,191,36; --glow2:253,230,138; --ring:251,191,36; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text);
+    height:100vh; display:flex; flex-direction:column; overflow:hidden;
+    transition: background .6s ease, color .6s ease; }
+  body::before { content:''; position:fixed; inset:0; z-index:-1; transition: background .6s ease;
+    background: radial-gradient(circle at 15% 15%, rgba(var(--glow1),0.20), transparent 44%),
+                radial-gradient(circle at 85% 85%, rgba(var(--glow2),0.14), transparent 44%),
+                radial-gradient(circle at 50% 0%, rgba(var(--glow1),0.08), transparent 55%); }
+  header { padding:14px 22px; border-bottom:1px solid var(--border); display:flex; align-items:center;
+    gap:12px; background:rgba(10,16,20,0.55); backdrop-filter: blur(12px); flex-wrap:wrap; transition: border-color .6s ease; }
+  .logo { width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; color:#04222b;
+    box-shadow:0 4px 18px rgba(var(--ring),0.45); transition: box-shadow .6s ease, background .6s ease; }
+  header h1 { font-size:18px; background:linear-gradient(90deg,#fff,var(--accent2)); -webkit-background-clip:text;
+    background-clip:text; color:transparent; }
+  header .sub { font-size:11px; color:var(--muted); }
+  .spacer { flex:1; }
+  .pill { font-size:12px; padding:6px 12px; border-radius:20px; background:var(--panel2);
+    border:1px solid var(--border); display:flex; align-items:center; gap:6px; color:var(--text); transition: all .6s ease; }
+  .pill .dot { width:7px; height:7px; border-radius:50%; background:#f59e0b; }
+  .pill.ok .dot { background:#22c55e; box-shadow:0 0 8px #22c55e; }
+  .pill.ext { border-color:var(--accent); color:var(--accent2); }
+  .pill.theme { border-color:var(--accent); color:var(--accent2); font-weight:600; }
+  #plugBtn { background:var(--panel2); color:#fcd34d; border:1px solid #b45309; border-radius:10px;
+    padding:7px 12px; font-size:12px; cursor:pointer; }
+  #plugPanel { display:none; padding:12px 22px; border-bottom:1px solid var(--border);
+    background:rgba(10,16,20,0.85); gap:8px; align-items:center; flex-wrap:wrap; }
+  #plugPanel.open { display:flex; }
+  #plugPanel input { flex:1; min-width:220px; background:var(--panel); color:var(--text);
+    border:1px solid var(--border); border-radius:10px; padding:9px 12px; font-size:13px; }
+  #plugPanel button { border-radius:10px; padding:9px 16px; font-size:13px; cursor:pointer; border:none; font-weight:600; }
+  #plugPanel .ok { background:var(--user); color:#fff; }
+  #plugPanel .off { background:#3f1d1d; color:#fca5a5; }
+  #plugMsg { font-size:12px; color:var(--muted); flex-basis:100%; }
+  #chat { flex:1; overflow-y:auto; padding:22px; display:flex; flex-direction:column; gap:16px; scroll-behavior:smooth; }
+  #chat::-webkit-scrollbar { width:8px; } #chat::-webkit-scrollbar-thumb { background:var(--border); border-radius:4px; }
+  .msg { max-width:76%; display:flex; gap:10px; animation:fadeIn .3s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
+  .msg.user { align-self:flex-end; flex-direction:row-reverse; }
+  .avatar { width:34px; height:34px; border-radius:10px; flex-shrink:0; display:flex; align-items:center;
+    justify-content:center; font-size:12px; font-weight:700; }
+  .msg.user .avatar { background:var(--user); color:#fff; }
+  .msg.bot .avatar { background:var(--panel2); border:1px solid var(--border); color:var(--accent); }
+  .msg.err .avatar { background:#3f1d1d; color:#fca5a5; }
+  .bubble { padding:12px 16px; border-radius:14px; line-height:1.6; font-size:14px; white-space:pre-wrap; word-break:break-word; }
+  .msg.user .bubble { background:var(--user); color:#fff; border-bottom-right-radius:4px; }
+  .msg.bot .bubble { background:var(--panel); border:1px solid var(--border); border-bottom-left-radius:4px; transition: background .6s ease, border-color .6s ease; }
+  .msg.err .bubble { background:#3f1d1d; border:1px solid #7f1d1d; color:#fca5a5; }
+  .meta { font-size:10px; color:var(--muted); margin-top:5px; }
+  details.think { margin-bottom:6px; font-size:12px; color:var(--muted); }
+  details.think summary { cursor:pointer; user-select:none; color:var(--accent); }
+  details.think ol { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column; gap:4px; }
+  details.think li { background:var(--panel2); border:1px dashed var(--border); border-radius:8px; padding:6px 9px; white-space:pre-wrap; }
+  details.think li b { color:var(--accent2); font-weight:600; }
+  .typing { align-self:flex-start; display:flex; gap:10px; }
+  .typing .dots { display:flex; gap:4px; padding:14px 18px; background:var(--panel); border:1px solid var(--border);
+    border-radius:14px; border-bottom-left-radius:4px; }
+  .typing .dots span { width:7px; height:7px; border-radius:50%; background:var(--muted); animation:bounce 1.2s infinite; }
+  .typing .dots span:nth-child(2){animation-delay:.2s;} .typing .dots span:nth-child(3){animation-delay:.4s;}
+  @keyframes bounce { 0%,60%,100%{transform:translateY(0);} 30%{transform:translateY(-6px);} }
+  .welcome { text-align:center; color:var(--muted); margin:auto; max-width:460px; padding:36px 20px; }
+  .welcome h2 { color:var(--text); font-size:22px; margin-bottom:8px; }
+  .welcome p { font-size:13px; line-height:1.7; }
+  .inputbar { padding:14px 20px; border-top:1px solid var(--border); background:rgba(10,16,20,0.55);
+    backdrop-filter: blur(12px); display:flex; gap:10px; align-items:flex-end; }
+  .inputbar textarea { flex:1; background:var(--panel); color:var(--text); border:1px solid var(--border);
+    border-radius:12px; padding:12px 14px; font-family:inherit; font-size:14px; resize:none; max-height:140px;
+    min-height:44px; line-height:1.5; }
+  .inputbar textarea:focus { outline:none; border-color:var(--accent); }
+  .inputbar button { background:var(--user); color:#fff; border:none;
+    border-radius:12px; padding:0 22px; height:44px; cursor:pointer; font-size:14px; font-weight:700;
+    box-shadow:0 4px 16px rgba(var(--ring),0.30); }
+  .inputbar button:disabled { opacity:.5; cursor:not-allowed; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" id="logo">AK</div>
+  <div>
+    <h1>NOVA AK — عقل التفكير</h1>
+    <div class="sub"><span id="modelName">NOVA AK</span> • يدوّر بمنطق • بدون تدريب • قابل للتوصيل بأي وزن خارجي</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="pill theme" id="themePill" title="ثيم الوزن الحالي">🎨 <span id="themeName">NOVA</span></div>
+  <select id="mode" title="الوضع" style="background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-size:12px;cursor:pointer;">
+    <option value="auto">تلقائي</option>
+    <option value="greeting">ترحيب</option>
+    <option value="landmark">معالم</option>
+    <option value="chat">محادثة</option>
+  </select>
+  <button id="plugBtn" onclick="togglePlug()">🔌 وزن خارجي</button>
+  <div class="pill" id="status"><span class="dot"></span><span id="statusText">... جاري التحميل</span></div>
+</header>
+<div id="plugPanel">
+  <input id="plugInput" placeholder="مجلد نموذج، أو ملف .gguf، أو http://127.0.0.1:11434/v1|اسم_النموذج">
+  <button class="ok" onclick="attach()">وصّل</button>
+  <button class="off" onclick="detach()">افصل</button>
+  <div id="plugMsg"></div>
+</div>
+<div id="chat">
+  <div class="welcome">
+    <h2>NOVA AK</h2>
+    <p>NOVA AK — عقل تفكير محلي. اسأل أي شي، وهو يفكّر بخطوات ويحسب الرياضيات والمنطق بدقة، بعدين يعطيك الخلاصة. من زر «وزن خارجي» تقدر توصّل أي نموذج أقوى — وشكل الشات يتغير حسب الوزن.</p>
+  </div>
+</div>
+<div class="inputbar">
+  <textarea id="prompt" rows="1" placeholder="اكتب سؤالك للتفكير... (Enter للإرسال)"></textarea>
+  <button id="send" onclick="run()">فكّر</button>
+</div>
+<script>
+const chat = document.getElementById('chat');
+const prompt = document.getElementById('prompt');
+const statusText = document.getElementById('statusText');
+const statusEl = document.getElementById('status');
+const sendBtn = document.getElementById('send');
+const plugPanel = document.getElementById('plugPanel');
+const plugInput = document.getElementById('plugInput');
+const plugMsg = document.getElementById('plugMsg');
+let busy = false;
+
+/* ===== ثيم لكل وزن: كل وزن عنده ألوان وشكل مختلف ===== */
+const THEMES = [
+  {key:'nova', re:/nova/i, name:'NOVA', logo:'AK'},
+  {key:'deepseek', re:/deepseek/i, name:'DeepSeek', logo:'DS'},
+  {key:'claude', re:/claude|anthropic/i, name:'Claude', logo:'CL'},
+  {key:'gpt', re:/gpt|openai|chatgpt|\bo1\b|\bo3\b|\bo4\b/i, name:'OpenAI', logo:'AI'},
+  {key:'gemini', re:/gemini|google/i, name:'Gemini', logo:'GM'},
+  {key:'gemma', re:/gemma/i, name:'Gemma', logo:'GE'},
+  {key:'llama', re:/llama|meta/i, name:'Llama', logo:'LL'},
+  {key:'mistral', re:/mistral|mixtral|mixtral/i, name:'Mistral', logo:'MI'},
+  {key:'phi', re:/phi[-\d]|phi/i, name:'Phi', logo:'PH'},
+  {key:'glm', re:/glm|chatglm|zhipu/i, name:'GLM', logo:'GL'},
+  {key:'kimi', re:/kimi|moonshot/i, name:'Kimi', logo:'KM'},
+  {key:'grok', re:/grok|xai/i, name:'Grok', logo:'X'},
+];
+let currentTheme = '';
+function applyTheme(label) {
+  const shown = label || 'NOVA AK';
+  const t = THEMES.find(x => x.re.test(shown)) || {key:'nova', name:'NOVA', logo:'AK'};
+  document.getElementById('modelName').textContent = shown;
+  if (t.key === currentTheme) return;
+  currentTheme = t.key;
+  document.body.setAttribute('data-theme', t.key);
+  document.getElementById('themeName').textContent = t.name;
+  document.getElementById('logo').textContent = t.logo;
+}
+
+function addMsg(text, cls, avatar) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + cls;
+  const av = document.createElement('div'); av.className = 'avatar'; av.textContent = avatar;
+  const content = document.createElement('div');
+  const bubble = document.createElement('div'); bubble.className = 'bubble'; bubble.textContent = text;
+  content.appendChild(bubble);
+  d.appendChild(av); d.appendChild(content);
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+  return d;
+}
+
+function togglePlug() { plugPanel.classList.toggle('open'); }
+
+async function refreshStatus() {
+  try {
+    const r = await fetch('/api/status');
+    const d = await r.json();
+    if (d.external_ready) {
+      statusEl.classList.add('ext');
+      applyTheme(d.external_label || d.external);
+      plugMsg.textContent = 'الوزن الخارجي متصل: ' + (d.external_label || d.external);
+    } else if (d.external_loading) {
+      plugMsg.textContent = '... جاري تحميل الوزن الخارجي: ' + d.external;
+    } else if (d.external_error) {
+      plugMsg.textContent = 'ما قدر يوصل الوزن الخارجي: ' + d.external_error;
+    } else if (d.external) {
+      plugMsg.textContent = 'وزن خارجي: ' + d.external;
+    } else {
+      statusEl.classList.remove('ext');
+      applyTheme(d.base_model || 'NOVA AK');
+      plugMsg.textContent = 'ما في وزن خارجي — يستخدم NOVA AK.';
+    }
+    if (d.ready || d.external_ready) {
+      statusText.textContent = d.external_ready ? 'جاهز (وزن خارجي)' : 'جاهز';
+      statusEl.classList.add('ok');
+      return true;
+    }
+    if (d.error) { statusText.textContent = 'خطأ بالتحميل'; plugMsg.textContent = d.error; return true; }
+    statusText.textContent = '... تحميل NOVA AK';
+    return false;
+  } catch (e) { statusText.textContent = 'الخادم مقفل'; return false; }
+}
+const poll = setInterval(async () => { if (await refreshStatus()) clearInterval(poll); }, 2500);
+refreshStatus();
+
+async function attach() {
+  const m = plugInput.value.trim();
+  if (!m) { plugMsg.textContent = 'اكتب مسار أو رابط الوزن الخارجي أول.'; return; }
+  plugMsg.textContent = '... جاري التحميل';
+  try {
+    const r = await fetch('/api/attach', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({model:m})});
+    const d = await r.json();
+    plugMsg.textContent = d.ok ? '... جاري تحميل الوزن الخارجي' : (d.error || 'فشل');
+    if (!d.ok) return;
+    for (let i = 0; i < 600; i++) {
+      await new Promise(s => setTimeout(s, 3000));
+      const s = await (await fetch('/api/status')).json();
+      if (s.external_ready) {
+        statusText.textContent = 'جاهز (وزن خارجي)'; statusEl.classList.add('ok');
+        applyTheme(s.external_label || s.external);
+        plugMsg.textContent = 'تم الاتصال: ' + (s.external_label || s.external) + ' — الثيم تغيّر!';
+        return;
+      }
+      if (s.external_error) { plugMsg.textContent = 'فشل: ' + s.external_error; return; }
+      if (!s.external_loading) return;
+    }
+  } catch (e) { plugMsg.textContent = 'خطأ: ' + e; }
+}
+
+async function detach() {
+  try {
+    await fetch('/api/detach', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'});
+    plugMsg.textContent = 'تم فصل الوزن الخارجي.';
+    statusEl.classList.remove('ext');
+    const s = await (await fetch('/api/status')).json();
+    applyTheme(s.base_model || 'NOVA AK');
+  } catch (e) { plugMsg.textContent = 'خطأ: ' + e; }
+}
+
+prompt.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); run(); }
+});
+prompt.addEventListener('input', () => {
+  prompt.style.height = 'auto';
+  prompt.style.height = Math.min(prompt.scrollHeight, 140) + 'px';
+});
+
+async function run() {
+  if (busy) return;
+  const p = prompt.value.trim();
+  if (!p) return;
+  busy = true; sendBtn.disabled = true;
+  const w = document.querySelector('.welcome'); if (w) w.remove();
+  addMsg(p, 'user', 'أ');
+  prompt.value = ''; prompt.style.height = 'auto';
+  const typing = document.createElement('div');
+  typing.className = 'typing';
+  typing.innerHTML = '<div class="avatar" style="background:var(--panel2);border:1px solid var(--border);color:var(--accent);">AK</div><div class="dots"><span></span><span></span><span></span></div>';
+  chat.appendChild(typing); chat.scrollTop = chat.scrollHeight;
+  try {
+    const mode = document.getElementById('mode').value;
+    const r = await fetch('/api/think', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({prompt:p, mode:mode})});
+    const d = await r.json();
+    typing.remove();
+    if (d.answer) {
+      const botMsg = addMsg(d.answer, 'bot', 'AK');
+      const content = botMsg.querySelector('.bubble').parentElement;
+      if (d.steps && d.steps.length) {
+        const det = document.createElement('details');
+        det.className = 'think'; det.open = true;
+        const sum = document.createElement('summary');
+        sum.textContent = '🧠 خطوات التفكير (' + d.steps.length + ')';
+        const ol = document.createElement('ol');
+        d.steps.forEach(s => {
+          const li = document.createElement('li');
+          const b = document.createElement('b'); b.textContent = s.title + ': ';
+          li.appendChild(b); li.appendChild(document.createTextNode(s.text));
+          ol.appendChild(li);
+        });
+        det.appendChild(sum); det.appendChild(ol);
+        content.insertBefore(det, content.querySelector('.bubble'));
+      }
+      const meta = document.createElement('div');
+      meta.className = 'meta';
+      meta.textContent = 'النوع: ' + (d.kind || '-') + ' • الثقة: ' + Math.round((d.confidence || 0) * 100) + '% • استخدم: ' + (d.used || '-');
+      content.appendChild(meta);
+    } else if (d.error) {
+      addMsg('خطأ: ' + d.error, 'err', '!');
+    } else {
+      addMsg(JSON.stringify(d), 'err', '!');
+    }
+  } catch (e) {
+    typing.remove();
+    addMsg('خطأ: ' + e, 'err', '!');
+  }
+  busy = false; sendBtn.disabled = false; prompt.focus();
+}
+</script>
+</body>
+</html>

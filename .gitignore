@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.venv/
+venv/
+
+# Models / weights (large, user-provided)
+models/*
+!models/.gitkeep
+*.gguf
+*.bin
+*.safetensors
+
+# Runtime
+*.log
+.env
+external.json.bak

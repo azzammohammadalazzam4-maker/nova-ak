@@ -1,0 +1,4 @@
+llama-cpp-python>=0.2.0
+# fallback (optional, heavy):
+# transformers>=4.40
+# torch>=2.0
